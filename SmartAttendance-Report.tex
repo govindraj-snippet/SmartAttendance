@@ -1,0 +1,1283 @@
+\documentclass[12pt, a4paper]{report}
+
+% Packages and template settings
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\geometry{
+    a4paper,
+    left=1.25in,
+    right=1.25in,
+    top=1in,
+    bottom=1in,
+}
+\usepackage{mathptmx}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{hyperref}
+\usepackage{array}
+\usepackage{float}
+\usepackage{xurl}
+\usepackage{ragged2e}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+
+% Complete the date and signature fields before submission.
+\newcommand{\ProjectTitle}{SmartAttendance: QR-Based Classroom Attendance with Geofencing}
+\newcommand{\StudentName}{Govindraj Pravinrao Wattamwar}
+\newcommand{\RegistrationNumber}{2023BIT035}
+\newcommand{\GuideName}{DR. G.K.Pakle}
+\newcommand{\HeadName}{\rule{3cm}{0.4pt}}
+\newcommand{\Department}{Department of Information Technology}
+\newcommand{\Programme}{Final Year B.Tech.\ in Information Technology}
+\newcommand{\Institute}{Shri Guru Gobind Singhji Institute of Engineering and Technology}
+\newcommand{\InstitutePlace}{Nanded -- 431606}
+
+\newcommand{\SubmissionDate}{\rule{3cm}{0.4pt}}
+% Official cover logo from https://www.sggs.ac.in/logos/sggs-icon.png
+\newcommand{\InstituteLogo}{Sggs logo.png}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    filecolor=black,
+    urlcolor=black,
+    citecolor=black,
+    pdftitle={\ProjectTitle},
+    pdfauthor={\StudentName}
+}
+
+\renewcommand{\contentsname}{TABLE OF CONTENTS}
+\renewcommand{\listfigurename}{LIST OF FIGURES}
+\renewcommand{\listtablename}{LIST OF TABLES}
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforechapskip}{2pt}
+\setlength{\cftbeforesecskip}{0pt}
+\setlength{\cftbeforesubsecskip}{0pt}
+\setlength{\cftbeforetoctitleskip}{-20pt}
+\setlength{\cftbeforeloftitleskip}{-20pt}
+\setlength{\cftbeforelottitleskip}{-20pt}
+\renewcommand{\cfttoctitlefont}{\noindent\hspace*{\fill}\Large\bfseries}
+\renewcommand{\cftaftertoctitle}{\hspace*{\fill}}
+\renewcommand{\cftloftitlefont}{\noindent\hspace*{\fill}\Large\bfseries}
+\renewcommand{\cftafterloftitle}{\hspace*{\fill}}
+\renewcommand{\cftlottitlefont}{\noindent\hspace*{\fill}\Large\bfseries}
+\renewcommand{\cftafterlottitle}{\hspace*{\fill}}
+\renewcommand{\cftchapfont}{\small\bfseries}
+\renewcommand{\cftchappagefont}{\small\bfseries}
+\renewcommand{\cftsecfont}{\footnotesize}
+\renewcommand{\cftsecpagefont}{\footnotesize}
+\renewcommand{\cftsubsecfont}{\footnotesize}
+\renewcommand{\cftsubsecpagefont}{\footnotesize}
+\newcommand{\cleanlist}{%
+  \begingroup
+  \renewcommand*{\addvspace}[1]{}%
+}
+\titleformat{\chapter}[display]{\normalfont\Large\bfseries\centering}
+  {\MakeUppercase{Chapter} - \thechapter}{10pt}{\MakeUppercase}
+\titleformat{name=\chapter,numberless}[display]
+  {\normalfont\Large\bfseries\centering}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-20pt}{20pt}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{1em}{}
+\titlespacing*{\section}{0pt}{3.5ex plus 1ex minus .2ex}{2.3ex plus .2ex}
+\captionsetup{
+    font=small,
+    labelfont=bf,
+    tableposition=top,
+    figureposition=bottom,
+    justification=centering
+}
+\setlength{\textfloatsep}{20pt plus 2pt minus 4pt}
+\setlength{\floatsep}{12pt plus 2pt minus 2pt}
+\setlength{\intextsep}{14pt plus 4pt minus 4pt}
+\AddToShipoutPictureBG{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \draw[line width=1pt]
+      ([xshift=1.2cm,yshift=-1.2cm]current page.north west) rectangle
+      ([xshift=-1.2cm,yshift=1.2cm]current page.south east);
+  \end{tikzpicture}%
+}
+
+\newcolumntype{P}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcommand{\frontchapter}[1]{\chapter*{#1}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\newcommand{\point}[1]{\par\medskip\noindent\textbf{#1}\par\nopagebreak}
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{backcolour}{rgb}{0.96,0.96,0.96}
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{blue},
+    numberstyle=\tiny\color{codegray},
+    basicstyle=\ttfamily\small,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2,
+    frame=single
+}
+\lstset{style=mystyle,language=Python}
+\tikzset{
+  block/.style={draw,rounded corners,align=center,minimum height=0.85cm,
+    fill=black!4,font=\small,inner sep=5pt},
+  flow/.style={-{Stealth[length=2mm]},thick},
+  exchange/.style={{Stealth[length=2mm]}-{Stealth[length=2mm]},thick}
+}
+
+\begin{document}
+\justifying
+\pagenumbering{Alph}
+\begin{titlepage}
+    \centering
+    \vspace*{1cm}
+    {\large Project Report On\par}
+    \vspace{1.2cm}
+    {\Large\bfseries \textquotedblleft\ProjectTitle\textquotedblright\par}
+    \vspace{1.5cm}
+    {\large By\par}
+    \vspace{0.2cm}
+    {\large\bfseries \StudentName\par}
+    {\large (\RegistrationNumber)\par}
+    {\large \Programme\par}
+    \vspace{1.5cm}
+    {\large Under the guidance of\par}
+    {\large\bfseries \GuideName\par}
+    \vspace{0.5cm}
+    {\small Submitted to\par}
+    {\large \Department\par}
+    \vspace{1.0cm}
+    \IfFileExists{\InstituteLogo}{%
+      \includegraphics[width=0.4\textwidth]{\InstituteLogo}\par
+      \vspace{1.0cm}%
+    }{}
+    {\large \Institute\par}
+    {\large \InstitutePlace\par}
+\end{titlepage}
+
+\pagenumbering{roman}
+\frontchapter{CERTIFICATE}
+\vspace{1cm}
+\noindent
+This is to certify that the project report entitled \textbf{\ProjectTitle} is a
+bona fide record of the project work carried out by \textbf{\StudentName}
+(\RegistrationNumber) under the guidance of \GuideName. It is submitted to
+\Institute, Nanded, as part of the Final Year B.Tech.\ programme in
+Information Technology.
+
+\vspace{5cm}
+\noindent
+\begin{minipage}[t]{0.46\textwidth}
+  \centering \rule{0.8\linewidth}{0.4pt}\\
+  \GuideName\\Project Guide\\Information Technology\\SGGSIE\&T, Nanded
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\textwidth}
+  \centering \rule{0.8\linewidth}{0.4pt}\\
+  \HeadName\\Head of Department\\Information Technology\\SGGSIE\&T, Nanded
+\end{minipage}
+
+\vspace{3cm}
+\noindent Date: \SubmissionDate\\
+Place: \InstitutePlace
+
+\frontchapter{DECLARATION BY STUDENT}
+\vspace{1cm}
+\noindent
+I declare that this report describes the project work submitted by me. Sources used
+in the report are acknowledged in the references. I accept responsibility for the
+accuracy of the submitted work and its attribution.
+
+\vspace{4cm}
+\begin{flushright}
+  \rule{5cm}{0.4pt}\\
+  \StudentName\\\RegistrationNumber
+\end{flushright}
+\vspace{4cm}
+\noindent Date: \SubmissionDate\\
+Place: \InstitutePlace
+
+\frontchapter{ACKNOWLEDGMENT}
+\vspace{1cm}
+\noindent
+I thank \GuideName\ for guidance during the design and review of this project.
+I also thank the faculty of the \Department\ for their support. Working through
+the attendance rules made me pay closer attention to details such as when a
+student joins a course and how a phone reports its location. Those details
+shaped both the attendance rules and the way I documented them.
+
+\frontchapter{ABSTRACT}
+\vspace{1cm}
+\noindent
+Recording classroom attendance involves identifying enrolled students, capturing
+attendance for each session, and preparing course-level summaries. A paper register
+can satisfy the immediate recording need, but repeated transcription makes it harder
+to keep records consistent and distinguish late enrollment from absence.
+
+\textbf{SmartAttendance} is a browser-based attendance system for teachers and
+students. Teachers create courses, enroll students, and start attendance sessions
+using the location of the teaching device. A short-lived signed token is displayed as
+a QR code. Students scan the code and submit a browser location reading. The server
+validates the token, checks session status and course eligibility, measures the
+distance from the classroom location, and records at most one attendance entry per
+student and session. The teacher can view the session roster and download an Excel
+workbook. Students can review their own course attendance history.
+
+The frontend uses React and Vite, while a FastAPI backend handles authorization and
+business rules. SQLAlchemy manages relational data in SQLite for local development
+and PostgreSQL for production. Local API checks used a temporary database and
+simulated coordinates. Browser camera behavior, indoor positioning accuracy, and
+hosted operation require separate field verification.
+
+\clearpage
+\tableofcontents
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{LIST OF FIGURES}
+\cleanlist\listoffigures\endgroup
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{LIST OF TABLES}
+\cleanlist\listoftables\endgroup
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\chapter{INTRODUCTION}
+
+\section{Problem Statement}
+A teacher may take attendance at the start of every lecture, lab or tutorial.
+When those marks begin on paper and end in a spreadsheet, the teacher has to
+enter the same information twice. Multiple copies can disagree, and
+report calculations can incorrectly count a student as absent from classes held
+before enrollment. An electronic check-in system must also distinguish eligible
+students from unrelated users and decide whether a submission belongs to a current
+class session.
+
+\section{Where It Can Be Used}
+The application is intended for in-person theory classes, laboratory sessions, and
+tutorial groups in colleges or similar educational institutions. Courses are organized
+by academic year and branch, with section and term available as additional metadata.
+Teachers need a device that can supply location and display the QR code. Students
+need a browser that can scan the code and provide location, along with network access.
+
+\section{Some Previous Solutions}
+\point{I. Paper Registers and Roll Call}
+These methods require little technical infrastructure and allow a teacher to make
+on-the-spot corrections. Subsequent consolidation and percentage calculation are
+manual unless the register is digitized.
+\point{II. Spreadsheet Registers}
+Spreadsheets support sorting, formulas and sharing. Teachers still need a
+collection process and consistent rules for duplicate entries and
+late enrollment.
+\point{III. Card-Based Attendance}
+A card reader records a tap quickly. Deployment requires readers and card management,
+and a card tap typically identifies the credential presented at the reader.
+\point{IV. Biometric Attendance}
+Fingerprint or face-based systems associate check-in with a biometric signal.
+Deployment entails specialized hardware or software, enrollment, and management of
+sensitive data.
+\point{V. Static QR Codes and Online Forms}
+Camera-based check-in is possible through common devices. A reusable link can remain
+available after class unless the form or server adds expiry and eligibility checks.
+
+\section{Objective}
+\begin{enumerate}
+  \item Provide teacher and student accounts with role-specific access.
+  \item Manage courses and roll-numbered enrollment by academic year and branch.
+  \item Allow eligible students to self-enroll and teachers to enroll existing students.
+  \item Issue expiring QR codes for active classroom sessions.
+  \item Evaluate browser-reported location against a classroom distance rule.
+  \item Store a single attendance record per student and session.
+  \item Show course-level attendance, personal history, and downloadable session reports.
+\end{enumerate}
+
+\section{Why It Is Required}
+A single database ties each check-in to the roster and the class meeting it
+belongs to. The teacher can monitor arrivals while attendance is open, and both roles can
+review attendance without repeatedly copying values across documents. Enrollment dates
+make it possible to exclude earlier sessions from an individual student's denominator.
+
+\section{Overview}
+A teacher configures a course and starts a session at the classroom. Students who
+match the course and have enrolled scan the current QR. The API evaluates the
+check-in and records attendance if all checks pass. The resulting record is used
+by the live attendance list, the teacher's reports, the student's history, and the
+session workbook.
+
+\clearpage
+\section{Project Scope and Classroom Requirements}
+The unit of attendance is one meeting of a course. The student account identifies
+the person within the application, enrollment identifies the course roster entry,
+and the session identifies the meeting. Keeping these three records separate
+allows a student to join more than one course and allows each course to hold
+multiple sessions without repeating the student's profile.
+
+\begin{table}[H]
+\centering
+\caption{Classroom requirements and where they are handled}
+\begin{tabular}{@{}P{.42\textwidth}P{.53\textwidth}@{}}
+\toprule
+Requirement & Implemented behaviour \\
+\midrule
+Restrict course operations to the teacher & The API checks the teacher account and the course owner.\\
+Find the correct students & Course eligibility uses the student's registered academic year and branch.\\
+Allow one mark per student per meeting & The attendance table has a unique session and student pair.\\
+Prepare a record for review & The teacher can review course records and export a session workbook.\\
+Give students feedback & The student receives the check-in outcome and can consult course history.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The design assumes that a teacher has a browser capable of sharing location
+and displaying the QR, and that students have access to a camera, location
+services and the network. It is intended for an online session where the
+teacher can see whether check-ins are arriving. A device failure during a
+lecture needs a classroom fallback procedure. The project does not implement
+an offline queue or a teacher review screen for retroactive marking.
+
+\clearpage
+\chapter{LITERATURE SURVEY}
+
+\section{History of the Domain and Technology}
+Paper and spreadsheet registers represent two approaches to recording attendance
+under teacher supervision. Browser-based attendance moves capture and record
+consolidation into the same workflow. The QR Code was introduced by DENSO WAVE in
+1994 for efficient machine-readable identification \cite{denso}. In SmartAttendance,
+the code transports a signed session token from the teacher's display to the student's browser.
+
+Two standards inform the check-in design. The W3C Geolocation specification defines
+browser access to location and the reported horizontal accuracy \cite{geo}. The JSON
+Web Token specification defines a compact format for representing claims and an expiry
+claim that applications can evaluate \cite{jwt}. These serve different purposes in the
+application. The token identifies a time-limited session, and the coordinates are
+inputs to a proximity estimate.
+
+\section{Existing Systems and Comparisons}
+\begin{longtable}{|P{.16\textwidth}|P{.21\textwidth}|P{.22\textwidth}|P{.28\textwidth}|}
+\caption{Comparison of classroom attendance approaches}\label{tab:comparison}\\
+\hline
+\textbf{Method} & \textbf{Strength} & \textbf{Trade-off} & \textbf{Classroom consideration} \\ \hline
+\endfirsthead
+\hline
+\textbf{Method} & \textbf{Strength} & \textbf{Trade-off} & \textbf{Classroom consideration} \\ \hline
+\endhead
+Paper register & Familiar and works offline & Manual transcription & Useful when devices or connectivity are unavailable.\\ \hline
+Spreadsheet & Flexible calculations and export & Data entry remains separate from capture & Roster and formula conventions must be maintained.\\ \hline
+Card reader & Fast tap at a fixed location & Requires cards and readers & Card issuance and replacement add administrative work.\\ \hline
+Biometric check-in & Links attendance to a biometric reading & Requires enrollment and sensitive data handling & Equipment and privacy requirements shape deployment.\\ \hline
+Static QR form & Easy to distribute and access & A shared link can remain reusable & Eligibility and expiry need additional controls.\\ \hline
+Rotating QR with location & Uses ordinary browser-capable devices & Depends on permissions and location quality & Combines a live session token with a proximity rule.\\ \hline
+
+\end{longtable}
+
+\section{Gaps Identified in Existing Approaches}
+\begin{enumerate}
+  \item Manual capture and digital reporting often occur as separate steps.
+  \item A shared form link alone provides limited evidence of when or where a response was submitted.
+  \item Reporting must distinguish absence from a session that occurred before enrollment.
+  \item Classroom deployments need to balance check-in assurance with setup cost and access to ordinary devices.
+\end{enumerate}
+
+\clearpage
+\section{Design Choices Informed by Existing Approaches}
+The QR image is a practical handoff between devices. A teacher can keep a
+single display in use while many students scan it, without creating a separate
+link for every student. The value inside the image is a signed token tied to
+one session. Its expiry is checked on the server, so the time shown by a
+student's phone does not determine whether the QR is accepted.
+
+\point{Position Evidence}
+Browser geolocation provides an estimated position and horizontal accuracy.
+A building wall, a weak signal or the device's choice of location provider
+can change the reading even when the user stays in one place. The project
+allows some variation when comparing the two reported positions. The trade-off
+is that a generous allowance can include a neighbouring room. Classroom
+trials should therefore compare readings inside and outside the expected
+area using the same radius.
+
+\point{Enrollment Dates in Reports}
+A spreadsheet can reproduce the reporting rule if every row records both
+the enrollment date and the class date. The application keeps those dates
+in separate records and compares them whenever it assembles a report.
+This is particularly relevant after students change sections or join a
+course partway through a term. The timestamp also gives a reviewer a direct
+way to explain why a class appears for one student and is omitted for another.
+
+\clearpage
+\chapter{APPROACH USED}
+
+\section{Approach}
+The application connects each classroom meeting to a course and its roster.
+The implementation and deployment instructions are kept in the project
+repository \cite{project}. The React client collects input and presents responses. FastAPI applies
+role, ownership, enrollment, and location checks. The relational database maintains
+the associations and enforces key uniqueness constraints.
+
+\begin{longtable}{|P{.18\textwidth}|P{.27\textwidth}|P{.45\textwidth}|}
+\caption{Technology stack}\label{tab:stack}\\
+\hline
+\textbf{Layer} & \textbf{Technology} & \textbf{Responsibility} \\ \hline
+\endfirsthead
+\hline
+\textbf{Layer} & \textbf{Technology} & \textbf{Responsibility} \\ \hline
+\endhead
+Presentation & React, JavaScript, React Router & Registration, role-specific screens, forms, and navigation.\\ \hline
+Build and HTTP & Vite, Axios & Frontend build, development proxy, and bearer-token requests.\\ \hline
+QR and location & \texttt{qrcode.react}, \texttt{html5-qrcode}, Geolocation API & Render the token, decode it through the camera, and read location.\\ \hline
+Server & Python, FastAPI, Pydantic, Uvicorn & REST endpoints, request validation, and API hosting.\\ \hline
+Data access & SQLAlchemy, SQLite, PostgreSQL & ORM persistence, local development database, and production relational database.\\ \hline
+Authentication & bcrypt, PyJWT & Password hashing and signed bearer and QR tokens.\\ \hline
+Reporting & openpyxl & Generate Excel workbooks from session records and the eligible roster.\\ \hline
+
+\end{longtable}
+
+\point{Local Development and Deployment}
+The repository documents starting Uvicorn and Vite separately. Vite proxies local
+API requests. The hosted configuration uses Vercel for the frontend, Render for
+FastAPI, and Supabase for PostgreSQL. Production startup requires PostgreSQL, a
+configured signing secret, a teacher signup code, and explicit HTTPS frontend
+origins. The readiness route \texttt{/healthz} checks database connectivity.
+
+\clearpage
+\section{Access Control and Data Handling}
+Passwords are hashed with bcrypt. The API verifies a signed bearer token and loads
+the account before applying the endpoint's role check. Direct teacher access to
+course and session records is scoped to the owner. The application stores the
+teacher's reported session coordinates and accuracy, and the student's measured
+distance in the attendance record. The student coordinates are processed in the request, and only the computed
+distance is saved with the mark. This design uses location as an estimate of proximity.
+
+\point{What Each Role Can See}
+The teacher sees student names, emails, roll numbers and accepted marks for
+courses they manage. The student history contains summary counts for the
+signed-in student's own courses. The browser's navigation follows the user's
+role, and the API checks the role again for each protected request.
+
+\point{How the Session and Account Are Linked}
+The account token comes from sign-in. The QR token identifies the class
+meeting and expires after 20 seconds. A student needs both to submit a mark.
+The teacher dashboard requests a new QR every 10 seconds and refreshes the
+active check-in list every 4 seconds. The change in the QR display therefore
+occurs before the ordinary expiry of the previous token.
+
+\clearpage
+\section{Course Setup and Enrollment}
+The teacher first confirms the branch stored in their profile. Creating or
+editing a course copies that branch to the course and records its name,
+subject, year, section and term. Section and term help readers identify
+the course. Eligibility for enrollment and check-in comes from the
+course's academic year and branch, together with enrollment where a
+check-in is requested.
+
+\point{Teacher-Assisted Enrollment}
+The teacher opens one of their own courses and supplies the email of an
+existing student account and a roll number. The API looks up the student,
+checks the profile against the course and records the enrollment. This
+route suits a teacher who already has the roster and wants to enter it
+directly.
+
+\point{Student Self-Enrollment}
+A student with a complete profile browses courses for the stored year and
+branch. Selecting a course and entering a roll number creates the same kind
+of enrollment record as teacher-assisted enrollment. In either path, the
+roll number belongs to the particular course roster. Reusing the same roll
+number in another course is allowed by the schema.
+
+\point{Duplicate and Mismatched Requests}
+The API checks whether the student or roll number is already registered in
+the course. The database also makes both pairs unique. A mismatch between
+the academic profile and the course blocks the request rather than quietly
+placing the student on the wrong list. Teachers can use the roster count
+to confirm that successful requests reached the intended course.
+
+\clearpage
+\section{Workflow}
+The flow begins with a course and its roster in place. It covers the normal,
+course-linked session. Each decision represents a gate that must pass before the
+API can commit a check-in.
+
+\begin{figure}[H]
+\setstretch{1}\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+  actionbox/.style={block,text width=6.05cm},
+  gate/.style={block,text width=6.05cm,fill=blue!9},
+  fail/.style={block,text width=3.05cm,fill=orange!9,font=\scriptsize},
+  tag/.style={font=\scriptsize,fill=white,inner sep=1pt}]
+\node[actionbox] (start) at (-2,0) {Teacher starts a session with location and radius};
+\node[actionbox] (qr) at (-2,-1.35) {Dashboard displays the rotating signed QR};
+\node[actionbox] (scan) at (-2,-2.7) {Student scans QR\\and sends token and location};
+\node[gate] (valid) at (-2,-4.05) {Valid QR and active session?};
+\node[gate] (eligible) at (-2,-5.4) {Matching year and branch, and enrolled?};
+\node[gate] (unique) at (-2,-6.75) {First check-in for this session?};
+\node[gate] (range) at (-2,-8.1) {Location supplied and\\inside allowed distance?};
+\node[actionbox] (save) at (-2,-9.45) {Attempt to commit the attendance mark};
+\node[actionbox] (close) at (-2,-10.95) {Teacher closes the session};
+\node[fail] (f1) at (4.45,-4.05) {Reject invalid, expired or closed QR};
+\node[fail] (f2) at (4.45,-5.4) {Reject ineligible or unenrolled student};
+\node[fail] (f3) at (4.45,-6.75) {Reject duplicate mark};
+\node[fail] (f4) at (4.45,-8.1) {Reject missing or out-of-range location};
+\node[fail] (f5) at (4.45,-9.45) {Roll back\\duplicate write};
+\foreach \a/\b in {start/qr,qr/scan,scan/valid,save/close}
+  \draw[flow] (\a.south) -- (\b.north);
+\foreach \a/\b in {valid/eligible,eligible/unique,unique/range,range/save}
+  \draw[flow] (\a.south) -- node[tag,right]{Yes} (\b.north);
+\foreach \a/\b in {valid/f1,eligible/f2,unique/f3,range/f4}
+  \draw[flow] (\a.east) -- node[tag,above]{No} (\b.west);
+\draw[flow] (save.east) -- node[tag,above]{Conflict} (f5.west);
+\end{tikzpicture}
+\caption{Session lifecycle and individual check-in decisions}
+\label{fig:workflow}
+\end{figure}
+
+The check-in steps can repeat for each student while the session is active. The
+API confirms a successful commit. A closed session contributes to historical totals according to each student's
+enrollment time. Each rejection returns an error to the student.
+
+\chapter{SYSTEM DESIGN}
+
+\section{System Architectural Overview}
+The browser handles interaction, QR rendering and scanning, and permission
+requests. FastAPI owns the eligibility and location decisions. SQLAlchemy maps
+the API's queries and transactions to the configured relational database.
+
+\begin{figure}[H]
+\setstretch{1}\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[block,text width=5.2cm] (teacher) at (-2.95,0) {Teacher browser\\React dashboard\\Geolocation and QR display};
+\node[block,text width=5.2cm] (student) at (2.95,0) {Student browser\\React dashboard\\Camera and geolocation};
+\node[block,text width=9.1cm] (api) at (0,-3.55) {FastAPI application\\Authentication, courses and enrollment\\Sessions, geofencing and reports\\XLSX generation};
+\node[block,text width=5.8cm] (orm) at (0,-6.15) {SQLAlchemy ORM\\Database driver};
+\node[block,text width=6.3cm] (db) at (0,-8.55) {Relational database\\SQLite (local)\\PostgreSQL (production)};
+\draw[exchange] (teacher.south) -- node[left,font=\scriptsize,align=right]{Bearer token\\JSON / XLSX} (teacher.south |- api.north);
+\draw[exchange] (student.south) -- node[right,font=\scriptsize,align=left]{Bearer token\\JSON} (student.south |- api.north);
+\draw[exchange] (api) -- node[right,font=\scriptsize]{Queries and writes} (orm);
+\draw[exchange] (orm) -- node[right,font=\scriptsize]{SQL and transactions} (db);
+\end{tikzpicture}
+\caption{SmartAttendance application architecture}
+\label{fig:architecture}
+\end{figure}
+
+In the documented production setup, Vercel serves the frontend, Render hosts the
+API, and Supabase supplies PostgreSQL. Locally, Vite can proxy API requests to
+Uvicorn. The application uses the same course and attendance rules in both setups.
+
+\clearpage
+\section{Data Flow Diagram}
+This Level 1 DFD covers authenticated attendance operations. The same actor or
+data store can appear in more than one row to keep paths readable. D1 holds
+users, courses and enrollments. D2 holds sessions. D3 holds attendance marks.
+
+\begin{figure}[H]
+\setstretch{1}\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+  ext/.style={draw,thick,fill=blue!8,minimum width=1.55cm,minimum height=.75cm,font=\small},
+  proc/.style={block,fill=blue!5,text width=2.65cm,minimum height=1.25cm},
+  store/.style={draw,thick,double,fill=black!5,minimum width=1.12cm,minimum height=.56cm,font=\small},
+  lab/.style={font=\scriptsize,align=center,fill=white,inner sep=1pt}]
+\node[proc] (p1) at (0,0) {1.0 Set up courses, rosters and sessions};
+\node[ext] (t1) at (-6.1,.52) {Teacher};
+\node[ext] (s1) at (-6.1,-.52) {Student};
+\node[store] (d11) at (6.1,.52) {D1};
+\node[store] (d21) at (6.1,-.52) {D2};
+\draw[exchange] (t1.east) -- node[lab,above]{Course, roster, session\\input and QR token} (p1.west |- t1.east);
+\draw[exchange] (s1.east) -- node[lab,below]{Course choices and\\enrollment details} (p1.west |- s1.east);
+\draw[exchange] (p1.east |- d11.west) -- node[lab,above]{Profiles, courses,\\roster records} (d11.west);
+\draw[exchange] (p1.east |- d21.west) -- node[lab,below]{Session ID, state,\\location and radius} (d21.west);
+
+\node[proc,minimum height=1.72cm] (p2) at (0,-3.5) {2.0 Validate and record check-in};
+\node[ext] (s2) at (-6.1,-3.5) {Student};
+\node[store] (d12) at (6.1,-2.77) {D1};
+\node[store] (d22) at (6.1,-3.5) {D2};
+\node[store] (d32) at (6.1,-4.23) {D3};
+\draw[exchange] (s2.east) -- node[lab,above]{QR token, location\\and check-in outcome} (p2.west);
+\draw[flow] (d12.west) -- node[lab,above]{Profile and enrollment} (p2.east |- d12.west);
+\draw[flow] (d22.west) -- node[lab,above]{Session state and geofence} (p2.east);
+\draw[exchange] (p2.east |- d32.west) -- node[lab,below]{Existing and accepted marks} (d32.west);
+
+\node[proc,minimum height=1.72cm] (p3) at (0,-7.0) {3.0 Prepare attendance reports};
+\node[ext] (t3) at (-6.1,-6.48) {Teacher};
+\node[ext] (s3) at (-6.1,-7.52) {Student};
+\node[store] (d13) at (6.1,-6.27) {D1};
+\node[store] (d23) at (6.1,-7.0) {D2};
+\node[store] (d33) at (6.1,-7.73) {D3};
+\draw[exchange] (t3.east) -- node[lab,above]{Report request, roster\\summary and Excel file} (p3.west |- t3.east);
+\draw[exchange] (s3.east) -- node[lab,below]{History request and\\personal summary} (p3.west |- s3.east);
+\draw[flow] (d13.west) -- node[lab,above]{Roster and enrollment dates} (p3.east |- d13.west);
+\draw[flow] (d23.west) -- node[lab,above]{Session dates and status} (p3.east);
+\draw[flow] (d33.west) -- node[lab,below]{Recorded check-ins} (p3.east |- d33.west);
+\end{tikzpicture}
+\caption{Level 1 data flow for authenticated attendance operations}
+\label{fig:dfd}
+\end{figure}
+
+Process 1.0 returns a signed token to the teacher dashboard, where it appears as
+a QR. The student obtains the token by scanning the display and passes it to
+process 2.0. Process 3.0 combines the applicable roster, sessions, and check-ins
+to produce each view.
+
+\clearpage
+\section{Entity--Relationship Diagram}
+Each box represents a table from \texttt{backend/models.py}. The endpoints of a
+relationship show how many rows on that side can be linked to a single row on
+the opposite side.
+
+\begin{figure}[H]
+\setstretch{1}\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+  entity/.style={draw,rounded corners,fill=blue!5,font=\small,align=left,text width=4.45cm,inner sep=6pt},
+  card/.style={font=\scriptsize,fill=white,inner sep=1pt},
+  rel/.style={thick}]
+\node[entity] (u) at (0,0) {\textbf{users}\\PK id\\name, email (unique)\\password hash, role\\academic year, branch};
+\node[entity] (c) at (-3.67,-3.9) {\textbf{courses}\\PK id\\FK teacher\_id\\name, subject, academic year\\branch, section, term\\created\_at};
+\node[entity] (s) at (3.67,-3.9) {\textbf{sessions}\\PK id\\FK teacher\_id*\\FK course\_id*\\title, started\_at, active\\lat, lng, accuracy, radius};
+\node[entity] (e) at (-3.67,-7.8) {\textbf{enrollments}\\PK id\\FK course\_id, student\_id\\roll\_number\\enrolled\_at};
+\node[entity] (a) at (3.67,-7.8) {\textbf{attendance}\\PK id\\FK session\_id*\\FK student\_id*\\marked\_at, distance};
+\draw[rel] (u.south west) -- node[card,near start,below right]{1}
+  node[card,near end,above left]{0..*} (c.north east);
+\draw[rel] (u.south east) -- node[card,near start,below left]{0..1}
+  node[card,near end,above right]{0..*} (s.north west);
+\draw[rel] (c.east) -- node[card,near start,above]{0..1}
+  node[card,near end,above]{0..*} (s.west);
+\draw[rel] (c.south) -- node[card,near start,right]{1}
+  node[card,near end,right]{0..*} (e.north);
+\draw[rel] (s.south) -- node[card,near start,left]{0..1}
+  node[card,near end,left]{0..*} (a.north);
+\draw[rel] (u.west) -- node[card,near start,above]{1} (-6.5,0)
+  |- node[card,pos=.92,above]{0..*} (e.west);
+\draw[rel] (u.east) -- node[card,near start,above]{0..1} (6.5,0)
+  |- node[card,pos=.92,above]{0..*} (a.east);
+\node[font=\scriptsize,align=center] at (0,-9.75) {PK = primary key \quad FK = foreign key \quad * = nullable in the ORM schema};
+\end{tikzpicture}
+\caption{Relational schema and relationship multiplicities}
+\label{fig:er}
+\end{figure}
+
+Course ownership points to a teacher account. Enrollment and attendance point to
+student accounts. These roles are checked by the API. In enrollment, the course and
+student pair and the course and roll number pair are each unique. Attendance makes
+the session and student pair unique. Normal check-ins supply both IDs despite their
+nullable model declarations. The schema also accommodates older course-less sessions.
+
+\clearpage
+\section{Use Case Diagram}
+Teacher and Student are the application's two roles. The system boundary groups
+the actions available inside SmartAttendance. A line associates a role with an
+action.
+
+\begin{figure}[H]
+\setstretch{1}\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+  uc/.style={draw,ellipse,fill=blue!5,font=\small,align=center,text width=2.83cm,inner sep=1.5pt}]
+\draw[thick,rounded corners] (-4.65,-7.8) rectangle (4.65,.5);
+\node[font=\small\bfseries] at (0,.13) {SmartAttendance};
+\node[uc,text width=4.3cm] (login) at (0,-1.03) {Register and sign in};
+\node[uc,text width=4.3cm] (profile) at (0,-2.18) {Update academic profile};
+\node[uc] (t1) at (-2.3,-3.65) {Manage courses\\and rosters};
+\node[uc] (t2) at (-2.3,-5.15) {Start, adjust or\\end QR session};
+\node[uc] (t3) at (-2.3,-6.65) {View reports\\Export Excel};
+\node[uc] (s1) at (2.3,-3.65) {Join eligible\\courses};
+\node[uc] (s2) at (2.3,-5.15) {Scan QR\\Check in};
+\node[uc] (s3) at (2.3,-6.65) {View own\\history};
+\foreach \x/\name/\actor in {-5.95/Teacher/t,5.95/Student/p}{
+  \draw[thick] (\x,-3.32) circle (.17);
+  \draw[thick] (\x,-3.49) -- (\x,-4.02);
+  \draw[thick] (\x-.27,-3.68) -- (\x+.27,-3.68);
+  \draw[thick] (\x-.24,-4.32) -- (\x,-4.02) -- (\x+.24,-4.32);
+  \node[font=\small] at (\x,-4.58) {\name};
+  \coordinate (\actor) at (\x,-3.68);
+}
+\foreach \target in {login,profile,t1,t2,t3} \draw (t) -- (\target.west);
+\foreach \target in {login,profile,s1,s2,s3} \draw (p) -- (\target.east);
+\end{tikzpicture}
+\caption{Use cases for teachers and students}
+\label{fig:usecase}
+\end{figure}
+
+The teacher updates their branch and manages courses and sessions they own. The
+student updates their year and branch, joins eligible courses with a course roll
+number, and reads their own history. The scanner is available on the student side,
+while issuing or ending a QR session requires the teacher role.
+
+\clearpage
+\section{Data Dictionary and Record Ownership}
+Table~\ref{tab:dictionary} explains which event creates each record and how it
+is later used. The ER diagram shows the foreign keys and multiplicities.
+
+\begin{table}[H]
+\centering
+\caption{Core records and their lifecycle}\label{tab:dictionary}
+\begin{tabular}{@{}P{.18\textwidth}P{.36\textwidth}P{.40\textwidth}@{}}
+\toprule
+Record & Created when & Used by \\
+\midrule
+User & A teacher or student registers. & Authentication, role checks and academic profile matching.\\
+Course & A teacher saves course details. & Course browsing, course ownership, rosters and attendance grouping.\\
+Enrollment & A teacher adds a student or a student joins. & Course roll numbers, eligibility and the reporting denominator.\\
+Session & A teacher starts a meeting for a course. & QR issuance, check-in location rules and session history.\\
+Attendance & An eligible student submits an accepted check-in. & Live presence list, history calculations and workbook rows.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The name and email on the live list come from the associated user record.
+For a course-linked session, the roll number comes from that student's
+enrollment for the course. The mark carries the recorded time and, when
+available, the measured distance. A student who misses a session has no
+attendance row for that session. Absence is derived by comparing the
+eligible roster with the marks present in the database.
+
+Older sessions can have no course reference. The session export handles
+those by listing existing marks. Newly created sessions require an owned
+course, so the usual workbook can include present and absent rows.
+
+\clearpage
+\section{Where the Design Appears in the Code}
+The figures can be checked against the following source files. This also
+provides a starting point if a future student needs to change one part
+of the project.
+
+\begin{table}[H]
+\centering
+\caption{Source files behind the report figures}\label{tab:source}
+\begin{tabular}{@{}P{.45\textwidth}P{.50\textwidth}@{}}
+\toprule
+Source file & Implementation to inspect \\
+\midrule
+\nolinkurl{frontend/src/Teacher.jsx} & Course and roster forms, location capture, active-session controls, QR and live attendance polling, workbook download.\\
+\nolinkurl{frontend/src/Student.jsx} & Profile, eligible courses, enrollment, QR decoding, geolocation and check-in request.\\
+\nolinkurl{frontend/src/StudentAttendanceHistory.jsx} & Student-facing view of conducted and attended classes.\\
+\nolinkurl{frontend/src/api.js} & Shared API client, bearer header and error handling.\\
+\nolinkurl{backend/main.py} & API handlers, request validation, eligible-session filters, distance calculation and workbook export.\\
+\nolinkurl{backend/security.py} & Password hashing, bearer and QR tokens, account lookup and role checks.\\
+\nolinkurl{backend/models.py} and \nolinkurl{backend/database.py} & Table definitions, key constraints, database configuration and ORM session lifecycle.\\
+\nolinkurl{DEPLOYMENT.md} and \nolinkurl{render.yaml} & Documented hosted configuration and readiness endpoint.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The architecture diagram follows the browser client, FastAPI handlers and
+database configuration. The DFD follows the requests and the tables read or
+written by those handlers. The ER diagram uses the model definitions. The
+use case and workflow diagrams combine actions from the two dashboards with
+the validation order in the student check-in handler.
+
+\chapter{SYSTEM IMPLEMENTATION \& TESTING}
+
+\section{User Interface}
+\point{Registration and Sign-In}
+Registration captures the user's role and branch, with academic year required for
+students. A configured code is required for teacher signup. Sign-in redirects the
+user to the dashboard associated with their role.
+
+\point{Teacher Dashboard}
+The teacher can update their branch, create or edit a course, and add a student
+using a registered email address and roll number. Session controls manage the
+classroom location, radius, QR display, and live list of present students. Course
+reports show enrollment and attendance records, and the performance view summarizes
+completed sessions. The session list provides access to Excel export.
+
+\point{Student Dashboard and History}
+Students can update their academic profile, browse matching courses, enroll with
+a roll number, and open the QR scanner. The history view summarizes conducted and
+attended sessions for enrolled courses.
+
+\clearpage
+\section{Browser Operations and User Feedback}
+The public screen handles account registration and login. After sign-in the
+client stores account information and the bearer token in browser storage.
+A protected request is sent through the shared Axios client. If the API
+returns an authentication failure while a token is stored, the client
+clears the stored session and returns to the sign-in page.
+
+\point{Teacher Session Screen}
+The teacher selects a course, enters a session title and obtains a location
+reading from the browser. A successful start returns the session identifier.
+The dashboard uses that identifier to refresh the QR and the present list
+on separate intervals. A report may appear briefly unchanged after a student
+gets a success confirmation, since the next refresh still has to occur.
+
+\point{Student Scanner and Location}
+After reading a QR, the scanner stops and requests the student's position.
+If the browser refuses permission or cannot provide location, the student
+gets an error on the dashboard at this stage. A successful reading is
+sent with the QR token. The API checks how old the token is at the point
+of submission, which is why a slow location reading can make a previously
+visible code expire.
+
+\point{What Confirmation Means}
+The student sees a message after the server commits the mark. The response
+can also show the measured distance. If a request returns a duplicate
+message, the student can check with the teacher or consult history after
+the session closes. No second mark is created for that meeting.
+
+\clearpage
+\section{Technical Implementation Details}
+
+\subsection{Authentication and Time-Limited QR Tokens}
+Login issues an HS256 bearer token with a 24-hour lifetime. A separate QR token
+contains the session identifier, a QR type claim, and a 20-second expiry. The API
+checks both the session status and the QR token when processing a mark. The signed
+QR remains valid until its own expiry even after the dashboard displays a newer one,
+provided the session is still active.
+
+\subsection{Geofence and Attendance Insertion}
+The API computes great-circle distance between the teacher and student coordinates
+using the Haversine formula with an Earth radius of \(6{,}371{,}000\) metres. A new
+session requires teacher coordinates, and a submission to a current geofenced course
+session requires student coordinates. The configurable radius is constrained to 10
+through 10,000 metres at the API. The distance threshold adds an accuracy
+allowance bounded between 200 and 1,200 metres. With a 100-metre radius and a
+combined reported accuracy of 20 metres, the resulting acceptance threshold is
+300 metres.
+
+\begin{lstlisting}[caption={Distance and accuracy allowance from \texttt{backend/main.py}}]
+dist = distance_m(s.lat, s.lng, r.lat, r.lng)
+teacher_acc = max(float(s.accuracy or 0), 0.0)
+student_acc = max(float(r.accuracy or 0), 0.0)
+device_tolerance = max(min(teacher_acc + student_acc, 1200.0), 200.0)
+allowed = s.radius + device_tolerance
+\end{lstlisting}
+
+For course-linked sessions, the server checks academic eligibility and enrollment
+before saving a mark. A preliminary lookup detects existing attendance. A database
+uniqueness constraint also guards against duplicate inserts, and the API rolls back
+a conflicting write.
+
+\clearpage
+\subsection{Historical Reporting and Excel Export}
+A session contributes to a student's course total only if it started at or after
+the student's enrollment date. The teacher's course detail can include active
+sessions. The teacher's performance view and the student's history count closed
+sessions. Attendance percentage is the number attended divided by the number
+eligible, multiplied by 100 and rounded to one decimal place. When the denominator
+is zero, the student history API returns a null percentage and the teacher reports
+return zero.
+
+For a course-linked session, the workbook lists the eligible students
+and labels each one Present or Absent. It includes the roll number,
+name and email. Where a mark exists, the export includes the time and
+distance when available. The export applies the browser-supplied UTC
+offset when displaying the mark time.
+
+\point{Enrollment During an Active Session}
+There is a difference between live validation and historical eligibility.
+The check-in handler tests whether an enrollment exists at submission time.
+The course report, student history and course-linked export compare the
+enrollment timestamp with the session start. For example, if a student
+joins at 10:05 after a session starts at 10:00, a qualifying scan can appear
+on the live list while the session is open. The same student is excluded
+from that session's eligible roster in historical calculations and the
+workbook. Finalising enrollment before the teacher starts the session
+keeps the live and historical rosters aligned.
+
+\point{Interpreting the Export Time}
+The workbook formats the mark time after adding the supplied offset.
+The report should be reviewed using the local time of the classroom,
+especially when a browser in a different time zone downloads the file.
+The recorded meeting and enrollment timestamps still govern the roster
+calculation.
+
+\clearpage
+\section{Distance Decision and Worked Examples}
+The Haversine formula estimates the distance between the teacher and student
+coordinates on a spherical model of Earth. The backend compares the
+unrounded distance with the selected radius plus a device allowance. The
+allowance is the sum of the reported accuracies with a floor of 200 metres
+and a ceiling of 1,200 metres. The displayed or stored distance may be
+rounded after that decision.
+
+\begin{table}[H]
+\centering
+\caption{Illustrative location decisions with a 100-metre session radius}
+\begin{tabular}{@{}P{.23\textwidth}P{.22\textwidth}P{.23\textwidth}P{.23\textwidth}@{}}
+\toprule
+Combined accuracy & Added allowance & Measured distance & Location decision\\
+\midrule
+40 m & 200 m & 275 m & Accepted\\
+40 m & 200 m & 325 m & Rejected\\
+350 m & 350 m & 440 m & Accepted\\
+1,500 m & 1,200 m & 1,310 m & Rejected\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+These values illustrate the implemented formula. They are simulated
+inputs and do not represent measurements collected on campus. A result
+of exactly 300 metres in the first example would pass because the API
+rejects only when the distance exceeds the allowed threshold. Passing
+the location check still leaves the other conditions in place, including
+course enrollment, session status and duplicate control.
+
+For a deployment review, the accepted distance should be discussed as a
+configured tolerance. A student can meet the numeric rule while being
+outside the room. The minimum allowance explains how that can happen even
+when the teacher chooses a small radius.
+
+\clearpage
+\section{Test Cases \& Result}
+The API scenarios sent requests to the FastAPI application in-process using
+synthetic accounts, simulated coordinates, and a temporary SQLite database. The frontend lint and production build were run separately. The checks
+listed as pending require a device or a hosted environment.
+
+{\singlespacing
+\begin{longtable}{|P{.08\textwidth}|P{.32\textwidth}|P{.36\textwidth}|P{.12\textwidth}|}
+\caption{Functional validation and pending field checks}\label{tab:tests}\\
+\hline
+\textbf{ID} & \textbf{Scenario} & \textbf{Expected result} & \textbf{Status} \\ \hline
+\endfirsthead
+\hline
+\textbf{ID} & \textbf{Scenario} & \textbf{Expected result} & \textbf{Status} \\ \hline
+\endhead
+T01 & API readiness and role account sign-in & Database responds and valid accounts obtain tokens. & Passed\\ \hline
+T02 & Incorrect password & Server returns HTTP 401. & Passed\\ \hline
+T03 & Student calls teacher route, or another teacher opens the course & Server returns HTTP 403 for both requests. & Passed\\ \hline
+T04 & Teacher enrolls a student and another student self-enrolls & Each enrollment is created with a roll number. & Passed\\ \hline
+T05 & Mismatched year and duplicate enrollment & Requests are rejected with HTTP 403 and 409. & Passed\\ \hline
+T06 & Active session with missing or distant student location & Server rejects the location submissions. & Passed\\ \hline
+T07 & Expired QR token & Server rejects the submission. & Passed\\ \hline
+T08 & In-range check-in and repeat submission & First submission succeeds and the repeat is rejected. & Passed\\ \hline
+T09 & Submission after session closure & Server rejects the check-in. & Passed\\ \hline
+T10 & Closed-session attendance history and teacher performance & Student reports 100 percent and a rostered non-attendee is absent. & Passed\\ \hline
+T11 & Download and open Excel workbook & Workbook contains both Present and Absent roster rows. & Passed\\ \hline
+T12 & Production frontend build & Vite generates deployable assets. & Passed\\ \hline
+T13 & Scan with a phone and allow location on HTTPS & Student can scan the live code and submit a check-in. & Pending\\ \hline
+T14 & Hosted API and PostgreSQL persistence & Records remain available after an API restart. & Pending\\ \hline
+
+\end{longtable}}
+
+
+\clearpage
+\section{Deployment and Configuration}
+The repository documents two operating configurations. In local development,
+Vite serves the frontend and can forward API requests to Uvicorn through
+a proxy. The FastAPI application uses a local SQLite database when no
+database URL is supplied. This makes it possible to try account, roster and
+session operations with independent demonstration data.
+
+In the documented hosted setup, the frontend build is deployed to Vercel,
+the backend is deployed to Render, and a hosted PostgreSQL database is
+provided through Supabase. The frontend build uses the backend API base
+URL, while the backend is configured with the allowed HTTPS frontend
+origin. Production mode requires PostgreSQL, a configured teacher signup
+code and a signing secret of sufficient length.
+
+\point{Checking a Deployment}
+The readiness endpoint checks whether the API can reach its database.
+A successful response is a first step toward verifying deployment. A
+teacher should then sign in through the hosted frontend and confirm that
+a protected route returns their courses. A browser on the intended
+student device should also be tested for camera and location permission.
+
+\point{Configuration and Records}
+The database URL and signing secret belong in the backend environment.
+They should be kept out of screenshots, sample requests and classroom
+handouts. An Excel workbook contains roster details and should be shared
+through the institution's usual authorised channel. The repository's
+deployment instructions provide the concrete service configuration
+\cite{project}.
+
+\clearpage
+\section{Suggested Classroom Demonstration}
+Prepare two registered student accounts with the same branch and year as a
+sample course. The teacher enrolls the first student and the second student
+uses self-enrollment. Assign different course roll numbers so the two rows can
+be identified easily in the workbook. Use demonstration accounts and keep
+actual student credentials out of the report.
+
+\begin{enumerate}
+  \item Sign in as the teacher. Create a fourth-year Information Technology
+        course and confirm both enrollments appear in its roster.
+  \item Start one session while the teaching device is in the room. Allow the
+        browser to read its location and display the QR code on a second screen.
+  \item On a student phone, sign in with the first account, allow camera and
+        location access, and scan the current QR. Check that the teacher's live
+        list shows the student once after the next refresh.
+  \item Leave the second account without a check-in. End the session and
+        compare the teacher performance view with the two student history
+        views.
+  \item Download the session workbook and match each row to the course roll
+        number. The first student should appear as Present and the second
+        should appear as Absent.
+\end{enumerate}
+
+\point{What to Record During the Demonstration}
+Record the device and browser, whether the permissions were accepted, and the
+result shown to each user. If a submission is rejected, note which step
+failed and whether a fresh attempt succeeds. These observations help tell a
+camera or location problem apart from a course setup problem. This procedure
+describes expected outcomes for an on-device trial.
+
+\clearpage
+\section{API Operations Used in the Demonstration}
+All paths below are relative to \texttt{/api}. The caller sends a bearer
+token after sign-in. The teacher operations act on that teacher's records,
+and the student history belongs to the authenticated student.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Selected API operations and outcomes}\label{tab:endpoints}
+\begin{tabular}{@{}P{.46\textwidth}P{.49\textwidth}@{}}
+\toprule
+Operation & Request or response data \\
+\midrule
+POST \nolinkurl{/auth/login} & Email and password in, bearer token and user details out.\\
+POST \nolinkurl{/teacher/courses} & Course name, subject, year, section and term. The teacher profile supplies the branch.\\
+POST \nolinkurl{/teacher/courses/{id}/enrollments} & Registered student email and course roll number.\\
+POST \nolinkurl{/student/courses/{id}/enrollments} & Course roll number from the signed-in student.\\
+POST \nolinkurl{/teacher/sessions} & Owned course ID, title, location, accuracy and radius.\\
+GET \nolinkurl{/teacher/sessions/{id}/qr} & Signed, short-lived QR token for an active session.\\
+POST \nolinkurl{/student/attendance} & QR token and student location reading. An accepted response includes a message and distance.\\
+POST \nolinkurl{/teacher/sessions/{id}/end} & Closes the identified session.\\
+GET \nolinkurl{/student/attendance/history} & Per-course conducted and attended counts and percentage.\\
+GET \nolinkurl{/teacher/sessions/{id}/export} & Session workbook, optionally adjusted by a time-zone offset in minutes.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the end-to-end check, the session ID returned at creation is used to
+retrieve the QR and close the same session. The student sends the QR token
+with the check-in. The server takes the student's account from the bearer
+token, and the session ID from the signed QR claims.
+
+\chapter{FUTURE SCOPE}
+\point{Indoor Location Evaluation}
+Measure reported accuracy and acceptance outcomes across classrooms and devices.
+Use the observations to tune the allowance policy and examine how often nearby
+rooms fall within the accepted range.
+\point{Attendance Corrections and Audit History}
+Introduce a teacher review process for permission failures and legitimate missed
+scans. Record the original value, change reason, author, and time for each correction.
+\point{Institutional Integration}
+Add support for institutional sign-in and import or synchronization of official
+course rosters. This would reduce repeated data entry when new terms start.
+\point{Reporting and Accessibility}
+Extend reporting with semester-wide exports and date filters. Review keyboard
+navigation, permission prompts, and screen reader behavior on the QR and reporting
+screens.
+\point{Operational Verification}
+Exercise the application against PostgreSQL and automate regression checks for
+token expiry, duplicate submissions, and reporting rules. Measure query load under
+simultaneous classroom check-ins and evaluate polling intervals.
+
+\clearpage
+\section{Field Pilot Plan}
+A short pilot can examine the parts of the system that local API checks
+cannot exercise. Use a practice course and a small roster. Start with a
+teacher laptop and two student phones, then repeat with the browser and
+network normally available in the classroom.
+
+\begin{enumerate}
+  \item Start one session from the front of the room and note the teacher
+        device's reported accuracy and selected radius.
+  \item Attempt an in-room check-in on each phone and record whether the
+        camera opens, how long location acquisition takes and what outcome
+        the student sees.
+  \item Use a separate practice session for a comparison reading in an
+        adjacent room or corridor. Record the observed distance and
+        whether it falls inside the calculated threshold.
+  \item Repeat once with denied camera permission and once with denied
+        location permission. Check that the user can understand how to
+        enable permission and try again.
+  \item Close the session and compare the live check-in notes, teacher
+        performance summary, student history and exported workbook.
+\end{enumerate}
+
+A useful observation records the device, browser, room, task, outcome,
+and any second attempt. Summary counts can distinguish successful
+check-ins, slow or expired scans, permission errors and distance
+rejections. The pilot can inform the radius and fallback process. The
+present report contains no pilot measurements.
+
+\clearpage
+\chapter{RESULTS AND DISCUSSION}
+
+\section{Result}
+The current implementation connects course management, roster enrollment, session
+creation, attendance capture, and reporting. All eleven grouped local API scenarios in Table~\ref{tab:tests} passed. The test
+workbook was reopened with openpyxl and its Present and Absent rows were verified.
+The frontend production build completed. Lint reported three React warnings about
+state updates in effects, and Vite warned that the main bundle exceeded its
+500~kB size threshold. These findings concern frontend maintainability and delivery
+size.
+
+\section{Discussion}
+The workflow combines session validity, academic eligibility, and location in one
+server decision. The QR lifetime limits the time during which a captured code can
+be submitted. The location tolerance makes the system more accommodating of indoor
+inaccuracy, at the cost of a wider acceptance boundary. Browser-reported
+coordinates and accuracy are estimates provided by the client. Passing the check
+therefore establishes that the submitted measurement satisfied the application's
+rule.
+
+The reporting design uses enrollment dates to avoid counting earlier classes
+against a student. Completing sessions before consulting the performance summary
+keeps the teacher and student historical views aligned with the intended reporting
+period. Device-based trials are needed to evaluate scan reliability, location
+quality, and the experience of real classroom groups. The project includes no
+measured claims about time savings, positioning precision, or uptake.
+
+\clearpage
+\section{Evidence and Limits of the Evaluation}
+The local checks exercised FastAPI with temporary SQLite records. Accounts
+and coordinates were synthetic. In the completed-session example, one
+student submitted a valid mark and a second enrolled student did not.
+Opening the exported file verified that the eligible roster contained
+both the Present and Absent entries.
+
+\point{Reading the Validation Table}
+The pass labels refer to the scenarios listed in
+Table~\ref{tab:tests}. An invalid password response checks the sign-in
+failure path. The role and ownership scenario checks two separate
+restrictions. The QR scenarios cover expiry, a successful in-range mark,
+a repeat attempt, and a request after closure. The results show that the
+application gave the expected response for these inputs.
+
+\point{Frontend Build and Runtime}
+Vite generated the production bundle. This checks that the frontend
+source can be transformed and packaged. Lint reported React effects
+that update state during effect execution, and the build reported a
+large JavaScript chunk. Those are maintenance and delivery observations
+that can be investigated separately from the attendance rules.
+
+\point{What Still Needs Measurement}
+The report does not attach a timing or capacity estimate to the API
+checks. Concurrent classroom traffic, PostgreSQL persistence across a
+host restart and browser behaviour on actual student devices require
+their own measurements. A future report can present those observations
+alongside the local scenarios once they have been run.
+
+\clearpage
+\section{Worked Attendance Calculation}
+Consider a course with three closed sessions. Asha enrolls before the first
+session and submits valid marks in the first and third. Ravi enrolls after
+the second session, before the third begins, and does not submit a mark for
+that session. The names and records in Table~\ref{tab:worked} are illustrative.
+
+\begin{table}[H]
+\centering
+\caption{Example of enrollment-aware attendance reporting}\label{tab:worked}
+\begin{tabular}{@{}lllr@{}}
+\toprule
+Student & Eligible sessions & Present sessions & Attendance \\
+\midrule
+Asha & 1, 2, 3 & 1, 3 & 66.7\% \\
+Ravi & 3 & None & 0.0\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Asha's denominator is three, so two marks give
+\(\tfrac{2}{3}\times100=66.7\%\) after rounding. Ravi's denominator is one
+because only the third session began after his enrollment. In an export for
+session 2, Ravi has no roster row. In the export for session 3, both students
+appear, with Asha marked Present and Ravi marked Absent.
+
+If a fourth session opens, the teacher can see incoming check-ins in the
+live attendance list. The teacher's course detail can already include that
+eligible session. Student history and teacher performance include it once
+it closes. This difference explains why the dashboard and the historical
+percentage can temporarily show different totals during a lecture.
+
+\point{Reading a Zero-Session History}
+A newly enrolled student can have a visible course with zero conducted
+sessions. The history API returns no percentage for this case. A student
+with a completed eligible session and zero marks has a valid percentage
+of zero. This distinction separates a course with no reporting history
+from a recorded absence.
+
+\chapter{CONCLUSIONS AND RECOMMENDATIONS}
+
+\section{Conclusion}
+SmartAttendance implements a course-based classroom workflow in which teachers
+manage rosters and live sessions, and students record attendance through a signed
+QR token and browser geolocation. Relational constraints support consistent
+enrollment and one attendance record per student and session. Teacher reports,
+student history, and Excel exports are derived from the same underlying session
+and attendance data. The project demonstrates how web technologies can connect
+classroom capture and reporting using standard browser-capable devices.
+
+\section{Recommendations}
+\begin{enumerate}
+  \item Conduct a pilot with teacher and student devices on an HTTPS deployment,
+        including scenarios with denied permissions and poor indoor location quality.
+  \item Verify roster eligibility, late enrollment, and export totals against a
+        reference attendance sheet before using the application for official records.
+  \item Add repeatable backend and browser tests for critical flows and run hosted
+        persistence checks against PostgreSQL.
+  \item Define a documented review and correction process, along with an institutional
+        retention policy for attendance and classroom location information.
+\end{enumerate}
+
+\clearpage
+\section{Classroom Adoption and Handover}
+A teacher introducing the application can use a low-stakes session to
+check whether students can sign in, find the course and allow the
+required browser permissions. The teacher should verify the roster
+before the first official session. A copy of the exported workbook can
+be compared with a temporary classroom record during the trial.
+
+\point{When to Read Each Report}
+Use the present list during the class to see which check-ins have
+arrived. End the session before reviewing student history or teacher
+performance. Use the course report to investigate the roster and
+individual session records. When exporting a workbook for official
+use, check that the session title and date refer to the intended
+class and confirm the time offset used for the export.
+
+\point{When the Classroom Needs a Fallback}
+A student may be unable to scan because of a camera restriction,
+a missing location reading or a device or network failure. The
+teacher should record the exception according to the institution's
+normal practice. An attendance correction and audit feature is
+proposed in the future scope. The current project records the
+ordinary QR-based path and makes the resulting data available for
+review.
+
+\point{Work for the Next Maintainer}
+Start with the role-specific dashboards, the attendance endpoint
+and the model definitions when changing a workflow. Retest the
+reports if a change affects when a student becomes eligible, when
+a session closes or how marks are stored. These decisions feed
+multiple screens and the Excel export.
+
+\clearpage
+\renewcommand{\bibname}{REFERENCES}
+\begin{thebibliography}{9}
+\phantomsection
+\addcontentsline{toc}{chapter}{REFERENCES}
+\bibitem{denso}
+DENSO WAVE. \textit{QR Code 30th Anniversary}.\\
+\url{https://www.denso-wave.com/en/system/qr/qr30th/}
+\bibitem{geo}
+World Wide Web Consortium. \textit{Geolocation}.\\
+\url{https://www.w3.org/TR/geolocation/}
+\bibitem{jwt}
+M. Jones, J. Bradley, and N. Sakimura. \textit{JSON Web Token (JWT)}.
+RFC 7519, May 2015.\\
+\url{https://www.rfc-editor.org/rfc/rfc7519} 
+
+
+
+
+\bibitem{project}
+SmartAttendance project repository. \textit{README.md}, \textit{DEPLOYMENT.md},
+backend API and data models, frontend source, and dependency manifests.
+\end{thebibliography}
+
+\end{document}
